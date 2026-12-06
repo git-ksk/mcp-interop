@@ -49,7 +49,7 @@ go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
 
 Goでインストールしたコマンドが見つからない場合は、`$(go env GOPATH)/bin`（`GOBIN`を設定している場合はその場所）を`PATH`へ追加してください。
 
-**公開版：[v0.10.0](https://github.com/git-ksk/mcp-interop/releases/tag/v0.10.0)。** `main`にはv1.0.0の準備とその後の修正が含まれていますが、v1.0.0は未公開です。`@latest`で入るのは公開済みモジュールであり、現在のチェックアウトではありません。変更履歴は[CHANGELOG](CHANGELOG.md)へ。
+**公開版：[v0.11.0](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.0)。** `main`にはv1.0.0の準備とその後の修正が含まれていますが、v1.0.0は未公開です。`@latest`で入るのは公開済みモジュールであり、現在のチェックアウトではありません。変更履歴は[CHANGELOG](CHANGELOG.md)へ。
 
 ### 2. クライアントを確認
 
