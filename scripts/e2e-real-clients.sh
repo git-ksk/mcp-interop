@@ -2,6 +2,7 @@
 
 set -u
 set -o pipefail
+export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.12}"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root" || exit 1

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Operator-initiated macOS arm64 OAuth E2E. Explicit loopback only.
 set -euo pipefail
+export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.12}"
 cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == "Darwin" ]] || { echo 'macOS is required' >&2; exit 2; }
 for program in go codex python3 shasum pgrep; do
@@ -16,8 +17,8 @@ cleanup() {
   rm -rf "$root"
 }
 trap cleanup EXIT
-GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.9}" go build -o "$root/mcp-interop" ./cmd/mcp-interop
-GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.9}" go build -o "$root/oauth-fixture" ./internal/e2e/oauthfixture
+go build -o "$root/mcp-interop" ./cmd/mcp-interop
+go build -o "$root/oauth-fixture" ./internal/e2e/oauthfixture
 normal_state() {
   local output="$1" name file
   : > "$output"
