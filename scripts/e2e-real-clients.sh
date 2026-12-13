@@ -5,6 +5,7 @@ set -o pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root" || exit 1
+source "$repo_root/scripts/lib/real-client-core-test.sh" || exit 1
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "real-client E2E currently requires macOS" >&2
@@ -297,11 +298,7 @@ for client in "${clients[@]}"; do
   result_stderr="$result_dir/$client.stderr"
   echo
   echo "== Real-client E2E: $client =="
-  extra_test_args=()
-  if [[ "${MCP_INTEROP_TEST_TIMEOUT:-0}" == "1" ]]; then
-    extra_test_args=(--timeout 45s)
-  fi
-  run_network_isolated "$interop_bin" test "$endpoint" --client "$client" --json "${extra_test_args[@]}" > "$result_json" 2> "$result_stderr"
+  run_core_test "$interop_bin" "$endpoint" "$client" > "$result_json" 2> "$result_stderr"
   rc=$?
   cat "$result_json"
   if [[ -s "$result_stderr" ]]; then
