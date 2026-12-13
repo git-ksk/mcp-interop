@@ -14,7 +14,7 @@ concurrency:
 
 env:
   GOFLAGS: -mod=readonly
-  SECURITY_GO_VERSION: 1.26.9
+  SECURITY_GO_VERSION: 1.26.12
   GOVULNCHECK_VERSION: v1.6.0
 
 jobs:
