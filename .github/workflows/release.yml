@@ -67,6 +67,7 @@ jobs:
           bash -n scripts/poc-copilot-cli-startup.sh
           bash scripts/test-real-client-e2e-guard.sh
           bash scripts/test-security-contract.sh
+          /bin/bash scripts/test-real-client-core-test.sh
           go test ./internal/e2e/fixture -run '^TestToolOAuthInsufficientScopeReleaseGate$' -count=1
       - name: Build release archives
         shell: bash

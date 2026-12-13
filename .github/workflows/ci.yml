@@ -75,6 +75,10 @@ jobs:
         run: |
           "$(go env GOPATH)/bin/govulncheck" ./...
 
+      - name: Real-client core invocation on native Bash
+        if: matrix.os != 'windows-latest'
+        run: /bin/bash scripts/test-real-client-core-test.sh
+
       - name: Real E2E harness checks
         if: matrix.os == 'ubuntu-latest'
         shell: bash
