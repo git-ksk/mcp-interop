@@ -33,7 +33,7 @@ Roadmapは計画と完了条件の正本です。GitHub Milestoneとroadmap trac
 | v0.9.x | [#105](https://github.com/git-ksk/mcp-interop/issues/105) | 調査候補: [#6](https://github.com/git-ksk/mcp-interop/issues/6), [#20](https://github.com/git-ksk/mcp-interop/issues/20), [#48](https://github.com/git-ksk/mcp-interop/issues/48), [#68](https://github.com/git-ksk/mcp-interop/issues/68) |
 | v0.10.x | [#106](https://github.com/git-ksk/mcp-interop/issues/106) | contract review開始時にfocused audit/fix Issueへ分割 |
 | v0.11.0 — [完了Milestone](https://github.com/git-ksk/mcp-interop/milestone/6) | [#189](https://github.com/git-ksk/mcp-interop/issues/189)（リリース監査） | **リリース済み:** [#186](https://github.com/git-ksk/mcp-interop/issues/186)、[#187](https://github.com/git-ksk/mcp-interop/issues/187)、[#188](https://github.com/git-ksk/mcp-interop/issues/188)、[#202](https://github.com/git-ksk/mcp-interop/issues/202)。安定対象はmacOS arm64の**非OAuth core**のみ。#168は別途未完了。 |
-| v0.11.1 | [#211](https://github.com/git-ksk/mcp-interop/issues/211) | セキュリティ保守・CI/配布回復 |
+| v0.11.1 | [#211](https://github.com/git-ksk/mcp-interop/issues/211) | **公開済み:** セキュリティ保守・CI/配布回復 |
 | v0.12.0 — [進行中Milestone](https://github.com/git-ksk/mcp-interop/milestone/7) | [#205](https://github.com/git-ksk/mcp-interop/issues/205) | [#190](https://github.com/git-ksk/mcp-interop/issues/190) 認証・診断、[#191](https://github.com/git-ksk/mcp-interop/issues/191) Capability、[#192](https://github.com/git-ksk/mcp-interop/issues/192) OS対応実証。追加調査[#204](https://github.com/git-ksk/mcp-interop/issues/204)は任意。 [#212](https://github.com/git-ksk/mcp-interop/issues/212) core回帰を先行。任意調査 [#213](https://github.com/git-ksk/mcp-interop/issues/213)。 |
 | v1.0.0 — [受け入れMilestone](https://github.com/git-ksk/mcp-interop/milestone/8) | [#193](https://github.com/git-ksk/mcp-interop/issues/193) | **OAuthの未完了ゲート:** [#168](https://github.com/git-ksk/mcp-interop/issues/168)。代表的real-client回帰試験の[#162](https://github.com/git-ksk/mcp-interop/issues/162)は完了済み。 |
 
@@ -293,7 +293,7 @@ Capability profile v1は独立したadditive evidence contractです。capabilit
 
 ## v0.11.1 — セキュリティ保守と開発再開
 
-**Status: 計画・実装中。** 追跡 [#211](https://github.com/git-ksk/mcp-interop/issues/211)。2026年12月8日公開のGo 1.26.12でセキュリティゲートを回復する。Go moduleの最低要件1.24は維持し、Go 1.27移行は別途互換性を判断する。配布物を再ビルド・監査し、新機能や対応範囲は追加しない。脆弱性スキャン、source/race試験、配布archive/native smoke、信頼済み実クライアント実行を再検証してからリリース承認へ進む。公開版表記を修正し、セキュリティ基準確立後に既存依存更新PRを再確認する。セキュリティチェックは回避しない。
+**Status: 2026-12-13 (JST) 公開済み。** [v0.11.1リリース](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1)。全リリースジョブ・配布物チェックサム・アテステーション検証済み。追跡 [#211](https://github.com/git-ksk/mcp-interop/issues/211)。2026年12月8日公開のGo 1.26.12でセキュリティゲートを回復する。Go moduleの最低要件1.24は維持し、Go 1.27移行は別途互換性を判断する。配布物を再ビルド・監査し、新機能や対応範囲は追加しない。脆弱性スキャン、source/race試験、配布archive/native smoke、信頼済み実クライアント実行を再検証してからリリース承認へ進む。公開版表記を修正し、セキュリティ基準確立後に既存依存更新PRを再確認する。セキュリティチェックは回避しない。
 
 ## 2026年12月の開発再開方針
 
