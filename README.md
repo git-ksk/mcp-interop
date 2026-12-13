@@ -6,40 +6,43 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-**Find out whether your Remote MCP server works in the clients your users run.**
+**Catch Remote MCP connection regressions before your users do.**
 
-Test the same endpoint with real Codex, Cursor, and Antigravity CLIs. See where each client gets stuck, save the result, and catch regressions after a server deployment or client update. Runs locally, with no hosted service required.
+A local CLI that tests your server through real Codex, Cursor, and Antigravity clients. Find which connection stage fails, then compare results before and after a deployment or client update.
 
-[Quick start](#quick-start) · [Supported clients](#supported-clients) · [Usage guide](docs/usage.md) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Supported clients](#supported-clients) · [Regression reports](#turn-a-check-into-a-regression-workflow) · [Download](https://github.com/git-ksk/mcp-interop/releases/latest)
 
 ```console
 mcp-interop test https://example.com/mcp --client codex,cursor,antigravity
 ```
 
-Illustrative output format; versions are placeholders, not a compatibility claim:
+Illustrative output excerpt (synthetic failure scenario, not a compatibility claim):
 
 ```text
 SUMMARY
 CLIENT           REACH  AUTH  INIT  TOOLS  VERSION
-Codex CLI        PASS   PASS  PASS  PASS   <exact version>
-Cursor CLI       PASS   PASS  PASS  PASS   <exact version>
-Antigravity CLI  PASS   PASS  PASS  PASS   <exact version>
+Codex CLI        PASS   PASS  PASS  PASS   <version>
+Cursor CLI       PASS   PASS  PASS  FAIL   <version>
+Antigravity CLI  PASS   PASS  PASS  PASS   <version>
 ```
 
-## When to use it
+Here only Cursor fails tool discovery, so you know which client and stage to investigate.
 
-- **Before shipping a Remote MCP server:** check that real clients can connect, authenticate when needed, and discover tools.
-- **After a client update:** compare saved runs to see whether behavior changed. A new version number alone is not a regression.
-- **When a user reports “it won't connect”:** narrow the problem to reachability, authentication, protocol readiness, or tool discovery.
-- **For repeatable release checks:** run a declared suite across clients and keep every attempt, including failed retries.
+| Diagnose connections | Catch regressions | Repeat and report |
+| --- | --- | --- |
+| Reach, auth, init, and tools evidence | Detect lost PASS evidence after changes | Retain every attempt; export offline HTML and CI Markdown |
 
-Protocol conformance and real-client interoperability answer different questions. Use this alongside your conformance tests to check the client-facing result. [How they fit together →](docs/conformance-vs-interop.md)
+Core tests send no model prompts and invoke no server tools. No hosted account required.
 
 ## Quick start
 
-Start on **macOS with Apple Silicon**, the evidenced stable platform for the three live adapters. You need **Go 1.24+** and at least one supported client executable on your `PATH` (`codex`, `cursor-agent`, or `agy`).
+Start on **Apple Silicon macOS, non-OAuth**, the verified stable core scope. Have at least one supported CLI (`codex`, `cursor-agent`, or `agy`) on your `PATH`. Prebuilt binaries do not require Go.
 
 ### 1. Install
+
+**No Go?** [Download a prebuilt binary](https://github.com/git-ksk/mcp-interop/releases/latest).
+
+**Install from Go (1.24+, use a patched toolchain):**
 
 ```console
 go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
@@ -115,6 +118,22 @@ mcp-interop compare before.json after.json --fail-on-regression
 The comparison catches lost PASS evidence, including transitions to `FAIL`, `UNKNOWN`, or `SKIP`. For endpoints with credentials in their path, use [`--deployment-id` and protected-path artifacts](docs/usage.md#portable-regression-artifacts).
 
 When you need more than a single run, [suites and immutable baselines](docs/usage.md#repeatable-multi-client-suites) let you declare targets, run multiple clients, and retain retry history. v0.11.0 also provides `suite repeat` to execute 2–5 attempts with a separate stability report, and opt-in `report suite` for local offline HTML/CI Markdown. A passing retry does not erase an earlier failure.
+
+### Report preview
+
+![Actual offline HTML report rendered from synthetic data: tools changes from pass to fail on attempt one; recovery on attempt two still leaves an unstable result](docs/assets/readme-regression-report.png)
+
+Actual report renderer, synthetic data. The second attempt recovers, but the first failure remains visible. This is not measured compatibility evidence. [Generate reports](docs/offline-suite-report.md) · [Reproduce the screenshot](docs/assets/README.md).
+
+## How it fits with other MCP tools
+
+| Tool | Use it to |
+| --- | --- |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | Inspect and debug a server directly |
+| [MCP Conformance](https://github.com/modelcontextprotocol/conformance) | Check implementation conformance to the specification |
+| **mcp-interop** | Test installed client products and compare connection evidence over time |
+
+These tools complement each other. [More on the distinction](docs/conformance-vs-interop.md).
 
 ## What makes the result useful
 
