@@ -33,7 +33,8 @@ Roadmapは計画と完了条件の正本です。GitHub Milestoneとroadmap trac
 | v0.9.x | [#105](https://github.com/git-ksk/mcp-interop/issues/105) | 調査候補: [#6](https://github.com/git-ksk/mcp-interop/issues/6), [#20](https://github.com/git-ksk/mcp-interop/issues/20), [#48](https://github.com/git-ksk/mcp-interop/issues/48), [#68](https://github.com/git-ksk/mcp-interop/issues/68) |
 | v0.10.x | [#106](https://github.com/git-ksk/mcp-interop/issues/106) | contract review開始時にfocused audit/fix Issueへ分割 |
 | v0.11.0 — [完了Milestone](https://github.com/git-ksk/mcp-interop/milestone/6) | [#189](https://github.com/git-ksk/mcp-interop/issues/189)（リリース監査） | **リリース済み:** [#186](https://github.com/git-ksk/mcp-interop/issues/186)、[#187](https://github.com/git-ksk/mcp-interop/issues/187)、[#188](https://github.com/git-ksk/mcp-interop/issues/188)、[#202](https://github.com/git-ksk/mcp-interop/issues/202)。安定対象はmacOS arm64の**非OAuth core**のみ。#168は別途未完了。 |
-| v0.12.0 — [進行中Milestone](https://github.com/git-ksk/mcp-interop/milestone/7) | [#205](https://github.com/git-ksk/mcp-interop/issues/205) | [#190](https://github.com/git-ksk/mcp-interop/issues/190) 認証・診断、[#191](https://github.com/git-ksk/mcp-interop/issues/191) Capability、[#192](https://github.com/git-ksk/mcp-interop/issues/192) OS対応実証。追加調査[#204](https://github.com/git-ksk/mcp-interop/issues/204)は任意。 |
+| v0.11.1 | [#211](https://github.com/git-ksk/mcp-interop/issues/211) | セキュリティ保守・CI/配布回復 |
+| v0.12.0 — [進行中Milestone](https://github.com/git-ksk/mcp-interop/milestone/7) | [#205](https://github.com/git-ksk/mcp-interop/issues/205) | [#190](https://github.com/git-ksk/mcp-interop/issues/190) 認証・診断、[#191](https://github.com/git-ksk/mcp-interop/issues/191) Capability、[#192](https://github.com/git-ksk/mcp-interop/issues/192) OS対応実証。追加調査[#204](https://github.com/git-ksk/mcp-interop/issues/204)は任意。 [#212](https://github.com/git-ksk/mcp-interop/issues/212) core回帰を先行。任意調査 [#213](https://github.com/git-ksk/mcp-interop/issues/213)。 |
 | v1.0.0 — [受け入れMilestone](https://github.com/git-ksk/mcp-interop/milestone/8) | [#193](https://github.com/git-ksk/mcp-interop/issues/193) | **OAuthの未完了ゲート:** [#168](https://github.com/git-ksk/mcp-interop/issues/168)。代表的real-client回帰試験の[#162](https://github.com/git-ksk/mcp-interop/issues/162)は完了済み。 |
 
 この対応は双方向です。roadmap作業は実装開始前にGitHub Issueを持ち、Issueがroadmapのscopeや完了条件を変える場合は同じPRで英語・日本語Roadmapも更新します。
@@ -289,6 +290,19 @@ Capability profile v1は独立したadditive evidence contractです。capabilit
 **v0.11.0のリリース条件とは別の未完了項目:** [#168](https://github.com/git-ksk/mcp-interop/issues/168)は**OPENのままv1.0.0受け入れMilestoneへ割当て**。AntigravityのSafari連携OAuthは現行mainで未検証。Codex/Cursorの成功やフィクスチャだけからAntigravity PASSを推測しません。ユーザーが通常使用するSafari・認証情報を変更しない安全な実機検証、またはOAuthの公開サポート範囲を明示的に判断することが必要です。
 
 完了条件は公開済みの**非OAuth core範囲**で達成済み。4段階のPASS、既存公開スキーマ・終了コード、実クライアントの直接証拠、セキュリティ・CIを維持します。OAuth全体の完了はv0.11の必須条件でも達成済み機能でもありません。
+
+## v0.11.1 — セキュリティ保守と開発再開
+
+**Status: 計画・実装中。** 追跡 [#211](https://github.com/git-ksk/mcp-interop/issues/211)。2026年12月8日公開のGo 1.26.12でセキュリティゲートを回復する。Go moduleの最低要件1.24は維持し、Go 1.27移行は別途互換性を判断する。配布物を再ビルド・監査し、新機能や対応範囲は追加しない。脆弱性スキャン、source/race試験、配布archive/native smoke、信頼済み実クライアント実行を再検証してからリリース承認へ進む。公開版表記を修正し、セキュリティ基準確立後に既存依存更新PRを再確認する。セキュリティチェックは回避しない。
+
+## 2026年12月の開発再開方針
+
+- セキュリティ基準確立後、[#212](https://github.com/git-ksk/mcp-interop/issues/212)をv0.12最初の受入作業とする。Codex/Cursor/Antigravityのexact-version core回帰、隔離、timeout、cleanupを再検証し、過去の証拠を保持しつつunknown/unsupportedを明示する。
+- [#212](https://github.com/git-ksk/mcp-interop/issues/212)、[#190](https://github.com/git-ksk/mcp-interop/issues/190)、[#191](https://github.com/git-ksk/mcp-interop/issues/191)でCodex app-serverの構造化Capability観測とAntigravity ACPのHTTP MCPを直接観測経路候補として調査する。Capability宣言、server-only観測、fixtureだけでは実クライアントCapability PASSにしない。
+- 遅延・動的検出や一覧の完全性は[#204](https://github.com/git-ksk/mcp-interop/issues/204)で評価し、実証前に件数・差分の意味を変更しない。同数置換や全一覧を推測しない。
+- Claude Code CLI [#213](https://github.com/git-ksk/mcp-interop/issues/213)はClaude web/Desktop #68とは別の任意調査。共通の証拠基準を満たさず昇格せず、リリース必須条件にしない。
+- Windows/Linuxのexact-version実証は[#192](https://github.com/git-ksk/mcp-interop/issues/192)で安全に可能な範囲を扱う。未対応の任意経路は明示して延期可能。v1 OAuthゲート[#168](https://github.com/git-ksk/mcp-interop/issues/168)は維持する。
+- [MCP公式ロードマップ](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/)と[リリース周期](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)を監視する。次期仕様は2027-03-30予定であり製品機能の確約ではない。正式仕様と実クライアント対応後に実装を判断する。local-first Remote相互運用を維持し、汎用conformanceやGUI自動化基盤にはしない。
 
 ## v0.12.0 — 認証とオプションCapabilityの拡張
 
