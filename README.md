@@ -20,13 +20,13 @@ Illustrative output excerpt (synthetic failure scenario, not a compatibility cla
 
 ```text
 SUMMARY
-CLIENT           REACH  AUTH  INIT  TOOLS  VERSION
-Codex CLI        PASS   PASS  PASS  PASS   <version>
-Cursor CLI       PASS   PASS  PASS  FAIL   <version>
-Antigravity CLI  PASS   PASS  PASS  PASS   <version>
+CLIENT           REACH    AUTH     INIT     TOOLS  VERSION
+Codex CLI        PASS     PASS     PASS     PASS   <version>
+Cursor CLI       UNKNOWN  UNKNOWN  UNKNOWN  FAIL   <version>
+Antigravity CLI  PASS     PASS     PASS     PASS   <version>
 ```
 
-Here only Cursor fails tool discovery, so you know which client and stage to investigate.
+Cursor failed to list tools. The earlier stages remain UNKNOWN because the client did not provide enough evidence to confirm them.
 
 | Diagnose connections | Catch regressions | Repeat and report |
 | --- | --- | --- |
@@ -40,15 +40,13 @@ Start on **Apple Silicon macOS, non-OAuth**, the verified stable core scope. Hav
 
 ### 1. Install
 
-**No Go?** [Download a prebuilt binary](https://github.com/git-ksk/mcp-interop/releases/latest).
+**No Go?** [Download a prebuilt binary](https://github.com/git-ksk/mcp-interop/releases/latest) for your OS and architecture, verify it against `checksums.txt`, and put the executable on your `PATH`.
 
 **Install from Go (1.24+, use a patched toolchain):**
 
 ```console
 go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
 ```
-
-Prefer a binary? Download an archive for your OS and architecture from [GitHub Releases](https://github.com/git-ksk/mcp-interop/releases/latest), verify it against `checksums.txt`, and put the executable on your `PATH`. Go is only needed for a source install.
 
 If the shell cannot find a Go-installed binary, add `$(go env GOPATH)/bin` to your `PATH` (or your custom `GOBIN`).
 
@@ -63,7 +61,7 @@ mcp-interop clients
 
 ### 3. Test your endpoint
 
-Replace the example URL with your Remote MCP endpoint and select an installed client:
+Replace the example URL with your Remote MCP endpoint and select an installed client. Use a non-secret URL for this example; for credential-bearing paths, see [protected-path artifacts](docs/usage.md#portable-regression-artifacts).
 
 ```console
 mcp-interop test https://example.com/mcp --client codex
@@ -78,7 +76,7 @@ A complete core success has **PASS in all four stages** and exits `0`:
 | `init` | Protocol readiness to continue the MCP exchange |
 | `tools` | Discovery of the server's tools |
 
-**Since v0.11.0:** use `--expect-tool ping` or `--expect-tool-count 3` to add a fail-closed direct-client inventory assertion. Unlike core discovery PASS, this checks named tools. Currently Codex supports direct name evidence; other adapters return `unknown`. [Details →](docs/usage.md)
+**Since v0.11.0:** verify expected tool names with `--expect-tool ping` or an exact inventory count with `--expect-tool-count 3`. Unlike core discovery PASS, these assertions require direct inventory evidence. Currently Codex provides it; other adapters return `unknown`. [Details →](docs/usage.md)
 
 `FAIL`, `SKIP`, or `UNKNOWN` makes a live test exit non-zero. `UNKNOWN` means the available evidence cannot prove the result; it is useful diagnostic information. [Troubleshooting →](docs/troubleshooting.md)
 
@@ -121,7 +119,7 @@ When you need more than a single run, [suites and immutable baselines](docs/usag
 
 ### Report preview
 
-![Actual offline HTML report rendered from synthetic data: tools changes from pass to fail on attempt one; recovery on attempt two still leaves an unstable result](docs/assets/readme-regression-report.png)
+![Actual offline HTML report rendered from synthetic data: reach, auth, and init become unknown and tools fails on attempt one; recovery on attempt two still leaves an unstable result](docs/assets/readme-regression-report.png)
 
 Actual report renderer, synthetic data. The second attempt recovers, but the first failure remains visible. This is not measured compatibility evidence. [Generate reports](docs/offline-suite-report.md) · [Reproduce the screenshot](docs/assets/README.md).
 

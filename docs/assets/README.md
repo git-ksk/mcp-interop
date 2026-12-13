@@ -1,6 +1,6 @@
 # README report preview
 
-`readme-regression-report.png` is a screenshot of the actual offline HTML renderer using a synthetic, validated suite fixture. It is not evidence of any client or deployment defect. The deliberately failing first attempt and recovering second attempt illustrate why retaining both matters. No real endpoint, credentials, or user state is used. The temporary synthetic artifacts are deleted by the generator and must never be used as live evidence.
+`readme-regression-report.png` is a screenshot of the actual offline HTML renderer using a synthetic, validated suite fixture. It is not evidence of any client or deployment defect. The deliberately failing first attempt and recovering second attempt illustrate why retaining both matters. No real endpoint, credentials, or user state is used. Synthetic artifacts are constructed and validated only in memory, never written as live-result JSON.
 
 Regenerate from the repository root with a patched Go toolchain and Chrome:
 
