@@ -294,7 +294,7 @@ Capability profile v1は独立したadditive evidence contractです。capabilit
 
 ## v0.11.1 — セキュリティ保守と開発再開
 
-**Status: 2026-12-13 (JST) 公開済み。** [v0.11.1リリース](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1)。全リリースジョブ・配布物チェックサム・アテステーション検証済み。追跡 [#211](https://github.com/git-ksk/mcp-interop/issues/211)。2026年12月8日公開のGo 1.26.12でセキュリティゲートを回復する。Go moduleの最低要件1.24は維持し、Go 1.27移行は別途互換性を判断する。配布物を再ビルド・監査し、新機能や対応範囲は追加しない。脆弱性スキャン、source/race試験、配布archive/native smoke、信頼済み実クライアント実行を再検証してからリリース承認へ進む。公開版表記を修正し、セキュリティ基準確立後に既存依存更新PRを再確認する。セキュリティチェックは回避しない。
+**Status: 2026-12-13 (JST) 公開済み。** [v0.11.1リリース](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1)。[#211](https://github.com/git-ksk/mcp-interop/issues/211)完了。Go 1.26.12でセキュリティゲートを回復し、脆弱性スキャン・source/race試験・実クライアント回帰・配布物のnative smoke・チェックサム・アテステーションを検証済み。Go module最低要件1.24と対応範囲は維持した。Go 1.27移行は別途互換性を判断する。
 
 ## 2026年12月の開発再開方針
 

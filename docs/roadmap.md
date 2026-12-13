@@ -315,7 +315,7 @@ Exit met for the published **non-OAuth core scope**: direct real-client evidence
 
 ## v0.11.1 — Security maintenance and recovery
 
-**Status: released on 2026-12-13 (JST).** [v0.11.1 release](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1); all release jobs, archive checksums and attestations verified. Tracking [#211](https://github.com/git-ksk/mcp-interop/issues/211). Restore the security gate using Go 1.26.12 (December 8, 2026); keep the Go 1.24 module minimum and defer the Go 1.27 migration to a separate compatibility decision. Rebuild and audit release artifacts; no new capability or support claim. Revalidate vulnerability scans, source tests, race tests, release archives/native smoke and trusted real-client execution before release approval. Correct release metadata and refresh existing dependency PRs after the security baseline. Never bypass security checks.
+**Status: released on 2026-12-13 (JST).** [v0.11.1 release](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1); [#211](https://github.com/git-ksk/mcp-interop/issues/211) completed. Restored security gates on Go 1.26.12 and verified vulnerability scans, source/race tests, real-client regression, native archive smoke, checksums and attestations. Retained the Go 1.24 module minimum and existing support scope. Go 1.27 migration remains a separate compatibility decision.
 
 ## December 2026 development restart
 

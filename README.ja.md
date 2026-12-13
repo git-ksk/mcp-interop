@@ -8,7 +8,7 @@
 
 **Remote MCPサーバーの接続不具合を、ユーザーより先に発見する。**
 
-同じサーバーを実際のCodex・Cursor・Antigravity CLIで検証する、ローカル実行型のCLIです。接続できない原因を4段階で絞り込み、デプロイやクライアント更新の前後で比較できます。
+同じサーバーを実際のCodex・Cursor・Antigravity CLIで検証する、手元の環境で動くCLIです。接続できない原因を4段階で絞り込み、デプロイやクライアント更新の前後で比較できます。
 
 [まず試す](#まず試す) · [対応クライアント](#対応クライアント) · [比較とレポート](#一度の確認から継続的な比較へ) · [ダウンロード](https://github.com/git-ksk/mcp-interop/releases/latest)
 
@@ -20,13 +20,13 @@ mcp-interop test https://example.com/mcp --client codex,cursor,antigravity
 
 ```text
 SUMMARY
-CLIENT           REACH  AUTH  INIT  TOOLS  VERSION
-Codex CLI        PASS   PASS  PASS  PASS   <version>
-Cursor CLI       PASS   PASS  PASS  FAIL   <version>
-Antigravity CLI  PASS   PASS  PASS  PASS   <version>
+CLIENT           REACH    AUTH     INIT     TOOLS  VERSION
+Codex CLI        PASS     PASS     PASS     PASS   <version>
+Cursor CLI       UNKNOWN  UNKNOWN  UNKNOWN  FAIL   <version>
+Antigravity CLI  PASS     PASS     PASS     PASS   <version>
 ```
 
-この例ではCursorだけがツール発見に失敗。どのクライアントのどの段階を調べるべきかが分かります。
+Cursorでツール一覧の取得に失敗しました。それ以前の3段階は成功を裏付ける証拠が不足しているためUNKNOWNです。証拠のない成功を推測しません。
 
 | 接続の診断 | 変更前後の比較 | 繰り返し試験とレポート |
 | --- | --- | --- |
@@ -36,19 +36,17 @@ Antigravity CLI  PASS   PASS  PASS  PASS   <version>
 
 ## まず試す
 
-実測済みのstable範囲は **Apple Silicon搭載Macの非OAuth基本経路** です。対応CLI（`codex`、`cursor-agent`、`agy`）を少なくとも1つ`PATH`へ追加してください。配布バイナリならGo不要です。
+安定動作を確認している範囲は **Apple Silicon搭載Macの非OAuth基本経路** です。対応CLI（`codex`、`cursor-agent`、`agy`）を少なくとも1つ`PATH`へ追加してください。配布バイナリならGo不要です。
 
 ### 1. インストール
 
-**Goなしで使う：** [配布バイナリをダウンロード](https://github.com/git-ksk/mcp-interop/releases/latest)。
+**Goなしで使う：** [GitHub Releases](https://github.com/git-ksk/mcp-interop/releases/latest)からOS・CPUに合うアーカイブを取得し、`checksums.txt`と照合して実行ファイルを`PATH`へ配置してください。
 
 **Goからインストール（1.24以降・修正済みのツールチェーン推奨）：**
 
 ```console
 go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
 ```
-
-バイナリで使う場合は、[GitHub Releases](https://github.com/git-ksk/mcp-interop/releases/latest)からOS・CPUに合うアーカイブをダウンロードし、`checksums.txt`と照合して、実行ファイルを`PATH`へ配置してください。Goが必要なのはソースからインストールする場合です。
 
 Goでインストールしたコマンドが見つからない場合は、`$(go env GOPATH)/bin`（`GOBIN`を設定している場合はその場所）を`PATH`へ追加してください。
 
@@ -63,7 +61,7 @@ mcp-interop clients
 
 ### 3. エンドポイントをテスト
 
-URLを自分のRemote MCPエンドポイントへ置き換え、インストール済みのクライアントを指定します。
+URLを自分のRemote MCPエンドポイントへ置き換え、インストール済みのクライアントを指定します。この例では秘密情報を含まないURLを使用してください。認証情報を含むパスは[保護された結果保存](docs/usage.ja.md#saved-results)を参照してください。
 
 ```console
 mcp-interop test https://example.com/mcp --client codex
@@ -78,7 +76,7 @@ mcp-interop test https://example.com/mcp --client codex
 | `init` | MCPのやり取りを続けられるプロトコル状態になった |
 | `tools` | サーバーのツールを発見できた |
 
-**v0.11.0以降：** `--expect-tool ping`や`--expect-tool-count 3`を使うと、ツール名・件数を実クライアントから追加検証できます。現在、名前の直接証拠を取れるのはCodexだけで、他のクライアントは`unknown`になります。[詳細 →](docs/usage.ja.md)
+**v0.11.0以降：** `--expect-tool ping`で指定したツール名の存在、`--expect-tool-count 3`でツール総数の完全一致を追加検証できます。現在、この検証に必要なツール名を直接確認できるのはCodexだけで、他のクライアントは`unknown`になります。[詳細 →](docs/usage.ja.md)
 
 `FAIL`・`SKIP`・`UNKNOWN`があれば終了コードは非ゼロです。`UNKNOWN`は、結果を確定する証拠が足りない状態を示し、原因を調べる手がかりになります。[トラブルシューティング →](docs/troubleshooting.ja.md)
 
@@ -121,9 +119,9 @@ PASSから`FAIL`・`UNKNOWN`・`SKIP`への変化など、成功の証拠が失�
 
 ### レポートのプレビュー
 
-![合成データで生成した実際のHTMLレポート。最初の試行でtoolsがpassからfailへ変化し、再試行で回復しても不安定と判定される](docs/assets/readme-regression-report.png)
+![合成データで生成した実際のHTMLレポート。最初の試行でreach・auth・initがunknown、toolsがfailへ変化し、再試行で回復しても不安定と判定される](docs/assets/readme-regression-report.png)
 
-実際のHTMLレンダラーに合成データを入力した例です。1回目の失敗は2回目の成功で消えません。実測互換性の証拠ではありません。[レポートの生成方法](docs/offline-suite-report.ja.md) · [画像の再生成](docs/assets/README.md)
+実際のHTMLレンダラーに合成データを入力した例です。1回目の失敗は2回目の成功で消えません。実際の互換性を示す測定結果ではありません。[レポートの生成方法](docs/offline-suite-report.ja.md) · [画像の再生成](docs/assets/README.md)
 
 ## 他のMCP検証ツールとの使い分け
 
