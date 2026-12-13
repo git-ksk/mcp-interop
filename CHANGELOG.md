@@ -4,6 +4,10 @@ All notable project changes will be summarized here. GitHub Releases remain the 
 
 ## Unreleased
 
+## v0.11.1 — 2026-12-13 (JST)
+
+[Published release](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1); six archives and seven artifact attestations verified.
+
 - Align CI, release and trusted real-client E2E toolchains on Go 1.26.12 for security maintenance (#211); keep the module minimum unchanged.
 - Refresh the roadmap and distinguish optional research from release gates.
 - Fix macOS Bash 3.2 compatibility in the real-client harness and cover default and explicit timeout invocation (#215, #216).
