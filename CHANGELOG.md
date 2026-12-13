@@ -4,6 +4,8 @@ All notable project changes will be summarized here. GitHub Releases remain the 
 
 ## Unreleased
 
+- Refresh bilingual README onboarding, failure examples, report preview and tool comparisons (#220).
+
 ## v0.11.1 — 2026-12-13 (JST)
 
 [Published release](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1); six archives and seven artifact attestations verified.

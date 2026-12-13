@@ -6,40 +6,43 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-**あなたのRemote MCPサーバーは、ユーザーの使うクライアントで動く？**
+**Remote MCPサーバーの接続不具合を、ユーザーより先に発見する。**
 
-同じエンドポイントを、実際のCodex・Cursor・Antigravity CLIでテスト。どの段階で接続が止まるかを確認し、結果を保存して、サーバーのデプロイやクライアント更新後の不具合を見つけられます。ホスト型サービスへの登録は不要で、ローカルで動きます。
+同じサーバーを実際のCodex・Cursor・Antigravity CLIで検証する、ローカル実行型のCLIです。接続できない原因を4段階で絞り込み、デプロイやクライアント更新の前後で比較できます。
 
-[まず試す](#まず試す) · [対応クライアント](#対応クライアント) · [利用ガイド](docs/usage.ja.md) · [開発に参加する](CONTRIBUTING.ja.md)
+[まず試す](#まず試す) · [対応クライアント](#対応クライアント) · [比較とレポート](#一度の確認から継続的な比較へ) · [ダウンロード](https://github.com/git-ksk/mcp-interop/releases/latest)
 
 ```console
 mcp-interop test https://example.com/mcp --client codex,cursor,antigravity
 ```
 
-出力形式のイメージです。バージョン欄は仮置きで、対応範囲を示すものではありません。
+出力例（架空の障害シナリオ・抜粋。実際の互換性を示すものではありません）：
 
 ```text
 SUMMARY
 CLIENT           REACH  AUTH  INIT  TOOLS  VERSION
-Codex CLI        PASS   PASS  PASS  PASS   <exact version>
-Cursor CLI       PASS   PASS  PASS  PASS   <exact version>
-Antigravity CLI  PASS   PASS  PASS  PASS   <exact version>
+Codex CLI        PASS   PASS  PASS  PASS   <version>
+Cursor CLI       PASS   PASS  PASS  FAIL   <version>
+Antigravity CLI  PASS   PASS  PASS  PASS   <version>
 ```
 
-## こんなときに
+この例ではCursorだけがツール発見に失敗。どのクライアントのどの段階を調べるべきかが分かります。
 
-- **Remote MCPサーバーを公開する前に：** 実クライアントが接続し、必要な認証を済ませ、ツールを発見できるか確認する。
-- **クライアントが更新されたら：** 保存した結果と比較して、挙動の変化を見つける。バージョン番号が変わっただけでは不具合扱いにしません。
-- **「つながらない」と報告されたら：** 到達・認証・プロトコル準備・ツール発見のどこで止まるかを絞り込む。
-- **リリース前の確認を定型化したいときに：** 同じテストを複数クライアントで繰り返し、失敗した試行も含めて記録する。
+| 接続の診断 | 変更前後の比較 | 繰り返し試験とレポート |
+| --- | --- | --- |
+| 到達・認証・初期化・ツール発見を確認 | 以前のPASSが失われたら検出 | 全試行を保存し、オフラインHTML・CI用Markdownで確認 |
 
-プロトコルへの適合と、実クライアントでの動作は、それぞれ確認する対象が異なります。既存の適合性テストに加えて、ユーザー側の接続結果を確認できます。[適合性テストとの使い分け →](docs/conformance-vs-interop.ja.md)
+基本テストはモデルへのプロンプト送信やサーバーツールの実行を行いません。ホスト型サービスへの登録も不要です。
 
 ## まず試す
 
-最初は、3アダプターのstable範囲として実測済みの **Apple Silicon搭載Mac** で試してください。**Go 1.24以降**と、対応クライアントの実行ファイルが少なくとも1つ必要です（`codex`、`cursor-agent`、`agy`のいずれかを`PATH`へ追加）。
+実測済みのstable範囲は **Apple Silicon搭載Macの非OAuth基本経路** です。対応CLI（`codex`、`cursor-agent`、`agy`）を少なくとも1つ`PATH`へ追加してください。配布バイナリならGo不要です。
 
 ### 1. インストール
+
+**Goなしで使う：** [配布バイナリをダウンロード](https://github.com/git-ksk/mcp-interop/releases/latest)。
+
+**Goからインストール（1.24以降・修正済みのツールチェーン推奨）：**
 
 ```console
 go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
@@ -115,6 +118,22 @@ mcp-interop compare before.json after.json --fail-on-regression
 PASSから`FAIL`・`UNKNOWN`・`SKIP`への変化など、成功の証拠が失われたことを検出できます。URLのパスに認証情報が含まれる場合は、[`--deployment-id`による保護された結果保存](docs/usage.ja.md#saved-results)を使ってください。
 
 複数の接続先やクライアントを継続的に確認するなら、[suiteと固定した比較基準](docs/usage.ja.md#suites)を利用できます。v0.11.0以降は2〜5回の試行を自動で保存し安定性を判定する`suite repeat`と、オフラインHTML/CI Markdownを生成する`report suite`も追加しています。再試行で成功しても、その前の失敗は記録に残ります。
+
+### レポートのプレビュー
+
+![合成データで生成した実際のHTMLレポート。最初の試行でtoolsがpassからfailへ変化し、再試行で回復しても不安定と判定される](docs/assets/readme-regression-report.png)
+
+実際のHTMLレンダラーに合成データを入力した例です。1回目の失敗は2回目の成功で消えません。実測互換性の証拠ではありません。[レポートの生成方法](docs/offline-suite-report.ja.md) · [画像の再生成](docs/assets/README.md)
+
+## 他のMCP検証ツールとの使い分け
+
+| ツール | 主な用途 |
+| --- | --- |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | サーバーを直接調査・デバッグ |
+| [MCP Conformance](https://github.com/modelcontextprotocol/conformance) | 仕様への適合性を検証 |
+| **mcp-interop** | 実際にインストールしたクライアントで接続し、変更前後の証拠を比較 |
+
+互いに補完するツールです。[詳細](docs/conformance-vs-interop.ja.md)
 
 ## 結果を信頼するために
 
