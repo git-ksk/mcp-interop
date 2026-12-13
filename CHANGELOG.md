@@ -6,6 +6,9 @@ All notable project changes will be summarized here. GitHub Releases remain the 
 
 - Align CI, release and trusted real-client E2E toolchains on Go 1.26.12 for security maintenance (#211); keep the module minimum unchanged.
 - Refresh the roadmap and distinguish optional research from release gates.
+- Fix macOS Bash 3.2 compatibility in the real-client harness and cover default and explicit timeout invocation (#215, #216).
+- Refresh SHA-pinned setup-go, upload-artifact and download-artifact actions (#217).
+- Align manual real-client and OAuth acceptance scripts with the patched Go default; explicit operator overrides remain possible.
 
 ## v0.11.0 — 2026-10-10 (JST)
 

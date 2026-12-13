@@ -90,4 +90,9 @@ require "$ci" 'go-version: ${{ env.SECURITY_GO_VERSION }}'
 require "$release" 'go-version: ${{ env.RELEASE_GO_VERSION }}'
 require "$real" 'go-version: ${{ env.SECURITY_GO_VERSION }}'
 
+# Manual real-client builds use the patched baseline unless the operator explicitly overrides it.
+for name in real-clients real-client-interruptions codex-oauth cursor-oauth antigravity-oauth; do
+  require "$root/scripts/e2e-$name.sh" 'export GOTOOLCHAIN="${GOTOOLCHAIN:-go'"$ci_go"'}"'
+done
+
 echo "security contract gates: PASS"
