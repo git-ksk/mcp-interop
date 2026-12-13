@@ -4,11 +4,19 @@ All notable project changes will be summarized here. GitHub Releases remain the 
 
 ## Unreleased
 
-## v1.0.0 — 2026-09-03
+- Align CI, release and trusted real-client E2E toolchains on Go 1.26.12 for security maintenance (#211); keep the module minimum unchanged.
+- Refresh the roadmap and distinguish optional research from release gates.
+
+## v0.11.0 — 2026-10-10 (JST)
+
+Includes the v1 contract preparation below, not a v1.0.0 release. See the [published release notes](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.0) for verified scope and complete changes.
+
+- Added opt-in expected tool-name/count checks with direct Codex evidence, private expected-tool drift comparisons, bounded timeouts, repeated suites preserving all attempts, and offline HTML/CI reporting.
+- Stable support remains macOS arm64 non-OAuth core only; Antigravity OAuth current-main acceptance remains open (#168).
 
 ### Added
 
-- Finalized the stable v1 public contract for documented CLI/JSON/exit-code/reason-code behavior, schema evolution and migration, interoperability semantics, and security/privacy/cleanup/release guarantees.
+- Prepared the stable v1 public contract for documented CLI/JSON/exit-code/reason-code behavior, schema evolution and migration, interoperability semantics, and security/privacy/cleanup/release guarantees.
 - Retained a representative release-candidate real-client regression acceptance covering live Codex `reach/auth/init/tools`, immutable baseline creation, repeat execution, regression comparison, and exact-version compatibility classification.
 - Added native packaged-archive smoke coverage for Ubuntu amd64, macOS arm64/amd64, and Windows amd64, while retaining build/checksum/attestation coverage for the wider release matrix.
 - Documented and enforced the protected `main` release boundary with required CI checks, pull-request review flow, squash-only merging, and no bypass actors.
@@ -17,7 +25,7 @@ All notable project changes will be summarized here. GitHub Releases remain the 
 
 - Reworked the English/Japanese README entry path around a first-run Quick Start so ordinary users can go directly from install to `clients` to `test`, with OAuth and advanced regression/evidence workflows introduced only when needed.
 - Promoted Codex, Cursor, and Antigravity to evidence-reviewed `stable` maturity only for their explicitly documented macOS arm64 non-OAuth core paths. OAuth, unobserved client versions, and unobserved platforms remain outside those stable adapter scopes.
-- Kept GitHub Copilot CLI, VS Code, ChatGPT, and Claude web/Desktop as research-only or blocked candidates; v1 does not graduate them into shipped real-client adapters.
+- Kept GitHub Copilot CLI, VS Code, ChatGPT, and Claude web/Desktop as research-only or blocked candidates; v0.11.0 does not graduate them into shipped real-client adapters.
 - Revalidated current-main OAuth paths for Codex and Cursor without widening the stable adapter claim. Cursor now accepts the real client's exact `http://localhost:8787/callback` loopback redirect while continuing to reject non-loopback auto-authorization targets.
 
 ### Release evidence

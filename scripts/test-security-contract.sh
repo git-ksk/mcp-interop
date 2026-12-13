@@ -80,4 +80,14 @@ require "$release" 'Download natively verified release archives'
 forbid "$ci" 'pull_request_target:'
 require_pinned_actions "$ci"
 
+# Build, security scan and trusted E2E must use the same exact patched toolchain.
+ci_go="$(sed -n 's/^  SECURITY_GO_VERSION: //p' "$ci")"
+release_go="$(sed -n 's/^  RELEASE_GO_VERSION: //p' "$release")"
+real_go="$(sed -n 's/^  SECURITY_GO_VERSION: //p' "$real")"
+[[ "$ci_go" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "CI Go version must be an exact patch version"
+[[ "$ci_go" == "$release_go" && "$ci_go" == "$real_go" ]] || fail "CI/release/real-client Go versions differ"
+require "$ci" 'go-version: ${{ env.SECURITY_GO_VERSION }}'
+require "$release" 'go-version: ${{ env.RELEASE_GO_VERSION }}'
+require "$real" 'go-version: ${{ env.SECURITY_GO_VERSION }}'
+
 echo "security contract gates: PASS"
