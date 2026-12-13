@@ -34,7 +34,7 @@ Roadmapは計画と完了条件の正本です。GitHub Milestoneとroadmap trac
 | v0.10.x | [#106](https://github.com/git-ksk/mcp-interop/issues/106) | contract review開始時にfocused audit/fix Issueへ分割 |
 | v0.11.0 — [完了Milestone](https://github.com/git-ksk/mcp-interop/milestone/6) | [#189](https://github.com/git-ksk/mcp-interop/issues/189)（リリース監査） | **リリース済み:** [#186](https://github.com/git-ksk/mcp-interop/issues/186)、[#187](https://github.com/git-ksk/mcp-interop/issues/187)、[#188](https://github.com/git-ksk/mcp-interop/issues/188)、[#202](https://github.com/git-ksk/mcp-interop/issues/202)。安定対象はmacOS arm64の**非OAuth core**のみ。#168は別途未完了。 |
 | v0.11.1 | [#211](https://github.com/git-ksk/mcp-interop/issues/211) | **公開済み:** セキュリティ保守・CI/配布回復 |
-| v0.11.2 | [#220](https://github.com/git-ksk/mcp-interop/issues/220) | README・導入体験改善、レポート実画像 |
+| v0.11.2 | [#220](https://github.com/git-ksk/mcp-interop/issues/220) | **公開済み:** README・導入体験改善、レポート実画像 |
 | v0.12.0 — [進行中Milestone](https://github.com/git-ksk/mcp-interop/milestone/7) | [#205](https://github.com/git-ksk/mcp-interop/issues/205) | [#190](https://github.com/git-ksk/mcp-interop/issues/190) 認証・診断、[#191](https://github.com/git-ksk/mcp-interop/issues/191) Capability、[#192](https://github.com/git-ksk/mcp-interop/issues/192) OS対応実証。追加調査[#204](https://github.com/git-ksk/mcp-interop/issues/204)は任意。 [#212](https://github.com/git-ksk/mcp-interop/issues/212) core回帰を先行。任意調査 [#213](https://github.com/git-ksk/mcp-interop/issues/213)。 |
 | v1.0.0 — [受け入れMilestone](https://github.com/git-ksk/mcp-interop/milestone/8) | [#193](https://github.com/git-ksk/mcp-interop/issues/193) | **OAuthの未完了ゲート:** [#168](https://github.com/git-ksk/mcp-interop/issues/168)。代表的real-client回帰試験の[#162](https://github.com/git-ksk/mcp-interop/issues/162)は完了済み。 |
 

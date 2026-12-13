@@ -50,7 +50,7 @@ go install github.com/git-ksk/mcp-interop/cmd/mcp-interop@latest
 
 If the shell cannot find a Go-installed binary, add `$(go env GOPATH)/bin` to your `PATH` (or your custom `GOBIN`).
 
-**Published release: [v0.11.1](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.1).** `main` contains preparation for v1.0.0 and newer fixes; v1.0.0 has not been published. `@latest` installs the published module, not the current checkout. See the [changelog](CHANGELOG.md) for release history.
+**Published release: [v0.11.2](https://github.com/git-ksk/mcp-interop/releases/tag/v0.11.2).** `main` contains preparation for v1.0.0 and newer fixes; v1.0.0 has not been published. `@latest` installs the published module, not the current checkout. See the [changelog](CHANGELOG.md) for release history.
 
 ### 2. Check your clients
 
